@@ -77,7 +77,6 @@ export const projects: PortfolioProject[] = [
       },
     ],
     links: [
-      { label: '서비스 방문', href: 'https://brawltree.me/' },
       { label: 'GitHub', href: 'https://github.com/laetipark/brawltree' },
     ],
   },
@@ -271,6 +270,6 @@ export const projects: PortfolioProject[] = [
         ],
       },
     ],
-    links: [{ label: '서비스 방문', href: 'https://brawltree.me/blossom/' }],
+    links: [],
   },
 ];
