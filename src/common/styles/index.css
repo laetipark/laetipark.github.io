@@ -10,6 +10,10 @@
   --text-main: #262b32;
   --text-muted: #62696e;
   --brand: #4e5e97;
+  --blog-accent: #19639c;
+  --blog-selected: #e6f2fb;
+  --sky-text: #142f47;
+  --sky-bg: #a4e3ff;
   --brand-dark: #273a37;
   --border: #dedfd8;
   --border-strong: #a5afa7;
@@ -69,6 +73,8 @@
   --text-main: #eeefea;
   --text-muted: #b5beb8;
   --brand: #b3bfe9;
+  --blog-accent: #90cfff;
+  --blog-selected: #223c51;
   --brand-dark: #d9e9de;
   --border: #3c4542;
   --border-strong: #76857c;

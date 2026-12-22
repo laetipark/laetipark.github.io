@@ -13,16 +13,6 @@ type ProfileHeroProps = { onOpenChat: () => void };
 export const ProfileHero = ({ onOpenChat }: ProfileHeroProps) => (
   <header className={styles.header}>
     <div className={styles.topbar}>
-      <a
-        className={styles.wordmark}
-        href={'#top'}
-        aria-label={'Laetipark 처음으로'}
-      >
-        <span className={styles.brandMark} aria-hidden={'true'}>
-          L.
-        </span>
-        LAETIPARK
-      </a>
       <nav className={styles.navigation} aria-label={'포트폴리오 섹션'}>
         <a href={'#projects'}>프로젝트</a>
         <a href={'#about'}>소개</a>

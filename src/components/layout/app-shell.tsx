@@ -4,7 +4,7 @@ import styles from '../../assets/styles/app.module.css';
 
 type AppShellProps = {
   children: ReactNode;
-  variant?: 'portfolio' | 'chat';
+  variant?: 'blog' | 'portfolio' | 'chat';
 };
 
 export const AppShell = ({
@@ -12,8 +12,6 @@ export const AppShell = ({
   variant = 'portfolio',
 }: AppShellProps) => {
   return (
-    <main className={`${styles.app} ${variant === 'chat' ? styles.chat : ''}`}>
-      {children}
-    </main>
+    <main className={`${styles.app} ${styles[variant] ?? ''}`}>{children}</main>
   );
 };

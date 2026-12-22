@@ -34,7 +34,7 @@
 ## 환경 변수
 
 - 운영 빌드에는 저장소 secret `VITE_API_BASE_URL`을 같은 이름의 환경 변수로 주입합니다.
-- 값이 없으면 빌드는 성공할 수 있지만 Chat Laetus 입력은 비활성화됩니다.
+- 값이 없으면 블로그는 빌드에 포함된 공개 목록을 사용하고 Chat Laetus 입력은 비활성화됩니다. 자동 갱신에는 같은 주소의 `GET /blog/posts`가 필요합니다. API에서 사이트 origin의 GET 요청을 허용해야 합니다.
 - 이 값은 최종 브라우저 번들에 노출되므로 공개 가능한 API base URL만 저장합니다.
 - 요청·응답 동작은 [API 규칙](API.md)을 따릅니다.
 
@@ -47,11 +47,11 @@ GitHub Pages는 애플리케이션 라우트를 서버에서 알지 못하므로
 3. `index.html`의 인라인 스크립트가 저장값을 제거하고 `history.replaceState`로 원래 URL을 복구합니다.
 4. React 앱이 복구된 경로를 읽어 화면을 선택합니다.
 
-이 복구는 `/chat`뿐 아니라 Pages에서 404가 된 모든 경로에 적용됩니다. 현재 앱은 `/chat`만 별도 화면으로 인식하고 그 밖의 경로는 포트폴리오를 렌더링합니다. 새 라우트나 404 화면을 추가할 때 [프론트엔드 규칙](FRONTEND.md)의 경로 판별과 이 복구 흐름을 함께 수정합니다.
+이 복구는 `/chat`뿐 아니라 Pages에서 404가 된 모든 경로에 적용됩니다. 앱은 `/`에서 블로그를, `/portfolio`에서 포트폴리오를, `/chat`에서 채팅을 표시합니다. 새 라우트나 404 화면을 추가할 때 [프론트엔드 규칙](FRONTEND.md)의 경로 판별과 이 복구 흐름을 함께 수정합니다.
 
 ## 검증
 
 - 배포 설정을 바꾸기 전에 `.nvmrc`, `package.json`, `vite.config.ts`와 워크플로의 값이 서로 맞는지 확인합니다.
-- `npm run build`를 실행하고 `dist/index.html`과 `dist/404.html`이 생성되는지 확인합니다.
-- Pages 또는 같은 404 동작을 재현하는 환경에서 `/`, `/chat` 직접 접근, `/chat` 새로고침과 브라우저 뒤로 가기를 확인합니다.
+- `npm run build`를 실행하고 `dist/index.html`, `dist/404.html`, `dist/blog-posts.json`이 생성되는지 확인합니다.
+- Pages 또는 같은 404 동작을 재현하는 환경에서 `/`, `/portfolio`, `/chat` 직접 접근, 새로고침과 브라우저 뒤로 가기를 확인합니다.
 - 워크플로를 변경했다면 trigger, permissions, build artifact 경로와 deploy job 의존성을 확인합니다.

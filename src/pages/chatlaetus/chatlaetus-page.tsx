@@ -281,10 +281,14 @@ const estimateDataUrlLength = (file: File): number =>
   Math.ceil(file.size / 3) * 4 + 128;
 
 type ChatLaetusPageProps = {
+  homeLabel: '블로그' | '포트폴리오';
   onNavigateHome: () => void;
 };
 
-export const ChatLaetusPage = ({ onNavigateHome }: ChatLaetusPageProps) => {
+export const ChatLaetusPage = ({
+  homeLabel,
+  onNavigateHome,
+}: ChatLaetusPageProps) => {
   const [storedConversation] = useState(readStoredConversationSnapshot);
   const [messages, setMessages] = useState<ChatMessage[]>(
     () => storedConversation?.messages ?? createInitialMessages(),
@@ -497,11 +501,11 @@ export const ChatLaetusPage = ({ onNavigateHome }: ChatLaetusPageProps) => {
           <button
             className={styles.iconButton}
             type={'button'}
-            aria-label={'포트폴리오로 돌아가기'}
+            aria-label={homeLabel + '로 돌아가기'}
             onClick={onNavigateHome}
           >
             <FontAwesomeIcon icon={faArrowLeft} />
-            <span className={styles.headerButtonLabel}>포트폴리오</span>
+            <span className={styles.headerButtonLabel}>{homeLabel}</span>
           </button>
           <div className={styles.titleGroup}>
             <p className={styles.eyebrow}>LAETIPARK / ASSISTANT</p>
@@ -524,7 +528,7 @@ export const ChatLaetusPage = ({ onNavigateHome }: ChatLaetusPageProps) => {
         {!isConfigured && (
           <div className={styles.notice} role={'status'}>
             <strong>지금은 채팅을 사용할 수 없습니다.</strong>
-            <span>잠시 후 다시 방문하거나 포트폴리오를 둘러보세요.</span>
+            <span>잠시 후 다시 방문하거나 {homeLabel}를 둘러보세요.</span>
           </div>
         )}
 

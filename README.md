@@ -1,10 +1,14 @@
 # Laetipark
 
-데이터를 통해 일상을 편하고 즐겁게 만드는 개발자, **박동훈**의 포트폴리오입니다. 직접 만든 서비스와 개발 방식, 꾸준히 쌓아 온 학습 기록을 소개합니다.
+개발자 **박동훈**의 블로그와 포트폴리오입니다. BLEX에 공개한 개발 기록을 검색하고 글에서 관련 프로젝트의 구현 내용을 확인할 수 있습니다.
 
-[포트폴리오 보기](https://laetipark.me/) · [Chat Laetus 열기](https://laetipark.me/chat) · [프로젝트 작업 가이드](docs/README.md)
+[블로그](https://laetipark.me/) · [포트폴리오](https://laetipark.me/portfolio) · [Chat Laetus 열기](https://laetipark.me/chat) · [프로젝트 작업 가이드](docs/README.md)
 
 ## 화면 미리보기
+
+![글 검색과 프로젝트 탐색을 제공하는 개발 블로그](docs/design/images/blog-desktop.jpg)
+
+[블로그 모바일](docs/design/images/blog-mobile.jpg) · [블로그 다크 모드](docs/design/images/blog-dark.jpg) · [그림과 검증 기록](docs/design/blog.md)
 
 ![프로젝트와 개발 경험을 소개하는 포트폴리오 데스크톱 화면](docs/design/images/portfolio-preview.jpg)
 
@@ -14,13 +18,15 @@
 
 ## 주요 기능
 
+- BLEX 공개 글의 제목·요약·프로젝트 검색, 주제별 분류, 10개씩 페이지 이동과 원문 링크
+- 대표 프로젝트와 글에 연관된 프로젝트의 상세 보기, API 연결 실패 시 저장된 목록 표시
 - 웹 서비스·앱·API·봇 13개 프로젝트를 분야별로 탐색하는 목록과 필터
 - Brawl Tree·Sexynogi 대표 소개와 프로젝트별 이미지, 핵심 구현·기술·관련 링크
 - 개발 방식, 학습 링크, 사용 기술, 학력과 활동을 연결하는 반응형 포트폴리오
 - 키보드 탐색과 포커스 복귀를 지원하는 프로젝트 상세 모달
 - 시스템 설정을 기본값으로 사용하고 선택을 저장하는 라이트·다크 테마
 - 텍스트·이미지 첨부와 깊게 생각하기를 지원하는 Chat Laetus
-- `/chat` 직접 접근을 복구하는 GitHub Pages용 SPA 라우팅
+- `/portfolio`와 `/chat` 직접 접근을 복구하는 GitHub Pages용 SPA 라우팅
 
 ## 프로젝트 모아보기
 
@@ -42,13 +48,13 @@ npm ci
 npm run dev
 ```
 
-개발 서버가 출력한 주소에서 포트폴리오를 확인할 수 있습니다. Chat Laetus 백엔드는 이 저장소에 포함되지 않으므로, 채팅까지 사용하려면 `.env.example`을 참고해 `.env.local`에 계약과 호환되는 별도 API 주소를 설정합니다.
+터미널에 출력된 주소에서 블로그를 확인합니다. BLEX 목록 자동 갱신과 채팅을 사용하려면 `.env.example`을 참고해 `.env.local`에 계약과 호환되는 별도 API 주소를 설정합니다.
 
 ```dotenv
 VITE_API_BASE_URL=https://your-api.example.com
 ```
 
-이 값이 없어도 포트폴리오는 동작합니다. Chat Laetus에는 이용 불가 안내가 표시되고 메시지·이미지 전송 기능이 비활성화됩니다. `VITE_` 접두사가 붙은 값은 브라우저 번들에 포함되므로 비밀키를 넣지 않습니다. 자세한 계약은 [Chat Laetus API 규칙](docs/rules/API.md)을 확인합니다.
+이 값이 없으면 [저장된 공개 글 목록](public/blog-posts.json)을 사용합니다. 포트폴리오도 계속 동작합니다. Chat Laetus에는 이용 불가 안내가 표시되고 메시지·이미지 전송 기능이 비활성화됩니다. `VITE_` 접두사가 붙은 값은 브라우저 번들에 포함되므로 비밀키를 넣지 않습니다. 자세한 계약은 [블로그·Chat Laetus API 규칙](docs/rules/API.md)을 확인합니다.
 
 ## 명령어
 
@@ -95,7 +101,7 @@ docs/             # 작업 가이드, 규칙 정본, 화면·검증 기록
 
 ## 배포
 
-`main` 브랜치에 push하면 [GitHub Actions 워크플로](.github/workflows/deploy.yml)가 의존성 설치와 빌드를 거쳐 GitHub Pages에 배포합니다. 운영 채팅 API 주소는 저장소 secret `VITE_API_BASE_URL`로 주입합니다.
+`main` 브랜치에 push하면 [GitHub Actions 워크플로](.github/workflows/deploy.yml)가 의존성 설치와 빌드를 거쳐 GitHub Pages에 배포합니다. 운영 블로그·채팅 API 주소는 저장소 secret `VITE_API_BASE_URL`로 주입합니다.
 
 배포 경로와 SPA 라우팅 제약은 [배포 규칙](docs/rules/DEPLOYMENT.md)을 따릅니다.
 

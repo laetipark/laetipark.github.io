@@ -141,7 +141,7 @@ type ProjectModalProps = ProjectSectionProps & {
   onClose: () => void;
 };
 
-const ProjectModal = ({ project, onClose, onOpenChat }: ProjectModalProps) => {
+export const ProjectModal = ({ project, onClose, onOpenChat }: ProjectModalProps) => {
   const dialogRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 

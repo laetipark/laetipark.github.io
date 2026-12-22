@@ -4,7 +4,13 @@
 
 이 문서는 UI 방향, 레이아웃, 디자인 토큰, 반응형과 접근성 규칙의 정본입니다. 컴포넌트 구조와 파일 위치는 [프론트엔드 규칙](FRONTEND.md)을 따릅니다.
 
-## 디자인 방향
+## 블로그
+
+- 첫 화면은 블로그입니다. 공통 메뉴, 대표 프로젝트로 연결되는 배너, 글쓴이 소개와 카테고리, 검색과 글 목록을 배치합니다.
+- 넓은 화면에서는 소개와 카테고리를 왼쪽에 둡니다. 768px 미만에서는 글 위로 옮기고 카테고리를 버튼으로 펼칠 수 있게 합니다.
+- 블로그의 썸네일은 장식용입니다. 프로젝트 글에는 기존 배너를 우선하며, 외부 참조가 제한된 사진에는 로컬 주제별 그림을 표시합니다. [그림과 검증 기록](../design/blog.md)을 참고합니다.
+
+## 포트폴리오 디자인 방향
 
 - 개발자 개인 브랜드를 소개하는 에디토리얼 포트폴리오로 구성합니다. 프로젝트, 개발 방식과 학습 기록을 자연스럽게 이어서 읽을 수 있어야 합니다.
 - 첫 화면에서 이름, 소개, 연락처와 프로젝트 진입 동선을 제공합니다. 별도의 마케팅형 랜딩 페이지를 두지 않습니다.
@@ -15,7 +21,7 @@
 
 ## 정보 구조와 타이포그래피
 
-- 메인 순서는 프로필 → 프로젝트 목록 → 개발 방식·학습 기록 → 사용 기술 → 학력·자격·활동 → 연락처입니다.
+- 포트폴리오 순서는 프로필 → 프로젝트 목록 → 개발 방식·학습 기록 → 사용 기술 → 학력·자격·활동 → 연락처입니다.
 - 프로젝트 목록은 전체 / 웹 서비스 / 앱 / API·백엔드 / 봇 필터와 개수를 제공합니다. Brawl Tree와 Sexynogi를 대표 행으로 강조하고, 나머지 프로젝트는 간결한 카드 목록으로 보여줍니다. 필터를 선택해도 해당 분야의 대표 행이 먼저 나옵니다.
 - 목록에서도 요약·핵심 구현·기술 환경을 읽을 수 있게 하고 상세 보기와 서비스·소스 링크를 구분합니다. 필터로 항목이 바뀌어도 선택 버튼의 포커스를 유지합니다.
 - 학습 기록 링크는 바로 보여줍니다. 기술은 언어, 프레임워크, 데이터·인프라, 개발 도구로 묶은 텍스트 칩으로 표현합니다.
@@ -35,6 +41,7 @@
 - 전역 토큰과 기본 스타일: [src/common/styles/index.css](../../src/common/styles/index.css)
 - 앱 너비와 전체 여백: [src/assets/styles/app.module.css](../../src/assets/styles/app.module.css)
 - 대표 카드와 모달: [src/assets/styles/components/project-section.module.css](../../src/assets/styles/components/project-section.module.css)
+- 블로그 화면: [src/assets/styles/pages/blog-page.module.css](../../src/assets/styles/pages/blog-page.module.css)
 - Chat Laetus 화면: [src/assets/styles/pages/chatlaetus-page.module.css](../../src/assets/styles/pages/chatlaetus-page.module.css)
 
 ## 디자인 토큰

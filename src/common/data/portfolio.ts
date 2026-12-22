@@ -16,6 +16,9 @@ import type {
 
 export const profile = {
   name: '박동훈',
+  blogIntro:
+    '게임 전적과 시장 데이터로 웹 서비스를 만들며 배운 것들을 기록합니다.',
+  bio: '아이디어가 한 장의 디자인으로 익어 가는 곳에서 일합니다.',
   headline: '데이터를 통해 일상을 편하고 즐겁게 만드는 개발자',
   contacts: [
     {

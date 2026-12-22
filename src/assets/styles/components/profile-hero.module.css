@@ -11,28 +11,6 @@
   padding-bottom: 16px;
   border-bottom: 1px solid var(--border);
 }
-.wordmark {
-  display: inline-flex;
-  gap: 10px;
-  align-items: center;
-  color: var(--text-main);
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  min-height: 44px;
-}
-.brandMark {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  color: var(--brand-dark);
-  background: var(--surface-strong-bg);
-  font-size: 20px;
-  letter-spacing: -1px;
-}
 .navigation {
   display: flex;
   flex-wrap: wrap;
