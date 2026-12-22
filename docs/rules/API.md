@@ -2,7 +2,7 @@
 
 [작업 가이드](../README.md) · [저장소 소개](../../README.md)
 
-이 문서는 개인 사이트에서 사용하는 블로그와 Chat Laetus API 클라이언트 계약의 정본입니다. 백엔드 내부 설정과 데이터 보관 정책은 이 저장소의 범위가 아닙니다. 화면과 상태 구현은 [프론트엔드 규칙](FRONTEND.md)을 함께 따릅니다.
+이 문서는 공개 블로그와 보존된 Chat Laetus 클라이언트의 API 계약을 다룹니다. 공통 메뉴는 블로그와 포트폴리오로 구성하며, 공개 사이트에서는 채팅 화면을 열거나 채팅 API를 호출하지 않습니다. 백엔드 내부 설정과 데이터 보관 정책은 이 저장소의 범위가 아닙니다. 화면과 상태 구현은 [프론트엔드 규칙](FRONTEND.md)을 함께 따릅니다.
 
 ## 관련 구현
 
@@ -15,7 +15,7 @@
 
 - API base URL은 `import.meta.env.VITE_API_BASE_URL`에서 읽고 요청 전에 끝의 `/`를 제거합니다.
 - 로컬에서는 `.env.local`에 `VITE_API_BASE_URL=https://api.example.com` 형태로 설정합니다.
-- 값이 없거나 빈 문자열이면 채팅 API 요청을 보내지 않고 방문자에게 현재 채팅을 사용할 수 없다고 안내합니다. 메시지·이미지 전송은 비활성화하며 포트폴리오의 나머지 기능은 계속 동작해야 합니다. 환경 변수와 GitHub Actions secret 설정 방법은 이 문서와 README에서 안내합니다.
+- 값이 없거나 빈 문자열이면 블로그는 정적 목록을 사용합니다. 포트폴리오도 그대로 이용할 수 있습니다.
 - 운영 빌드는 GitHub Actions의 `VITE_API_BASE_URL` secret을 같은 이름의 빌드 환경 변수로 주입합니다.
 - `VITE_` 변수는 빌드 결과에 공개됩니다. 인증 토큰이나 비밀키를 넣지 말고 브라우저에 노출되어도 되는 API 주소만 사용합니다.
 
@@ -25,6 +25,7 @@
 
 - 응답은 `{ posts: [...] }`입니다. 각 글에 제목 `title`, BLEX 원문 링크 `url`, 요약 `summary`, 발행 시각 `publishedAt`, 표지 `imageUrl`, 읽기 시간(분) `readTime`이 있습니다. 마지막 두 필드는 `null`일 수 있습니다.
 - 응답과 저장본을 읽을 때 필드 타입, 작성자 경로, 이미지 주소와 발행일을 검사합니다. 빈 배열은 정상 응답입니다.
+- 글 표지는 `imageUrl`의 확장자와 관계없이 `referrerPolicy="no-referrer"`로 요청합니다. 주소가 없거나 불러오지 못하면 로컬 주제별 표지를 표시합니다.
 - 성공하면 공개 목록을 브라우저 `localStorage`의 `laetipark.blog.posts.v1`에 저장합니다. 요청이 실패하면 이 목록, [정적 공개 목록](../../public/blog-posts.json) 순으로 사용하며 재시도를 제공합니다. 두 목록 모두 없으면 BLEX 원문 목록으로 안내합니다.
 - API 주소가 없으면 정적 목록만 사용합니다. 이 파일은 2026-12-23 수집한 공개 글 113개의 메타데이터입니다. 게시물 삭제·비공개 전환 시 최신 API 응답으로 정적 목록도 갱신합니다.
 - 로컬 API가 실행 중이면 아래와 같이 응답을 받아 글 수와 형식을 확인한 뒤 정적 목록을 갱신할 수 있습니다.
@@ -34,7 +35,11 @@ curl -fsS http://localhost:3000/blog/posts -o /tmp/laetipark-posts.json
 node -e "const {posts}=require('/tmp/laetipark-posts.json'); console.log(posts.length, posts[0]?.title)"
 ```
 
-## Chat Laetus 요청
+## 보존된 Chat Laetus 클라이언트
+
+아래 내용은 채팅 클라이언트를 별도로 실행할 때 적용됩니다. API 주소가 없으면 전송 기능을 비활성화하고 이용 불가 안내를 표시합니다. 기존 `/chat` 주소는 [프로젝트 목록으로 연결](FRONTEND.md)됩니다.
+
+### Chat Laetus 요청
 
 기본 엔드포인트는 `POST ${VITE_API_BASE_URL}/chat/messages`이며 `Content-Type: application/json`을 사용합니다.
 
@@ -68,7 +73,7 @@ node -e "const {posts}=require('/tmp/laetipark-posts.json'); console.log(posts.l
 
 이 표에 없는 모델 또는 추론 설정을 프론트엔드에서 임의로 추가하지 않습니다. 새 필드가 필요하면 백엔드 계약을 확인하고 타입, 직렬화, UI와 이 문서를 함께 갱신합니다.
 
-## 응답
+### 응답
 
 우선 지원하는 응답은 아래 형태입니다.
 
@@ -93,7 +98,7 @@ node -e "const {posts}=require('/tmp/laetipark-posts.json'); console.log(posts.l
 - `model`과 `latencyMs`는 응답에 있어도 현재 UI 상태에는 보존하지 않습니다.
 - 성공 상태인데 메시지 문자열을 찾을 수 없으면 파싱 오류로 처리합니다.
 
-## 오류 처리
+### 오류 처리
 
 - 응답을 기다리는 동안 중복 전송과 대화 초기화를 비활성화합니다.
 
@@ -103,7 +108,7 @@ node -e "const {posts}=require('/tmp/laetipark-posts.json'); console.log(posts.l
 - 오류 메시지를 찾지 못하면 HTTP 상태 코드를 포함한 기본 문구를 표시합니다.
 - API 주소가 누락된 오류는 fetch 전에 발생시키고 설정 안내 상태로 연결합니다.
 
-## 브라우저 저장 데이터
+### 브라우저 저장 데이터
 
 - 닉네임은 `chatlaetus-client-nickname` 키에 최대 80자로 저장합니다.
 - 마지막 대화는 `chatlaetus-last-conversation-v1` 키에 `conversationId`, `clientSessionId`, 메시지, 첨부 이미지 data URL과 갱신 시각을 저장합니다.
@@ -111,7 +116,7 @@ node -e "const {posts}=require('/tmp/laetipark-posts.json'); console.log(posts.l
 - 대화 초기화는 마지막 대화 스냅샷을 삭제하지만 닉네임은 유지합니다.
 - 메시지와 이미지는 설정된 API에도 전송됩니다. 이 저장소는 서버의 보관 기간이나 삭제 정책을 정의하지 않으므로 문서에서 확인되지 않은 정책을 단정하지 않습니다.
 
-## 화면과 입력 동작
+### 화면과 입력 동작
 
 - 화면에는 마지막 사용자 메시지와 그 이후 응답을 표시합니다. 저장된 대화 전체를 표시하는 이력 UI와 혼동하지 않습니다.
 - Enter로 전송하고 Shift+Enter로 개행합니다. 한글 등 입력기 조합 중인 Enter는 전송으로 처리하지 않습니다.
@@ -120,6 +125,11 @@ node -e "const {posts}=require('/tmp/laetipark-posts.json'); console.log(posts.l
 - 입력 도구 배치, 반응형과 접근성은 [디자인 규칙](DESIGN.md)을 따릅니다.
 
 ## 검증
+
+- 공개 블로그에서 API 주소 유무, 정상·빈 목록, 요청 실패 시 저장본과 재시도, 썸네일과 대체 표지를 확인합니다.
+- 보존된 채팅 클라이언트를 변경할 때는 아래 항목을 별도로 검사합니다.
+
+### 채팅 클라이언트 검증
 
 - API 주소가 없는 상태와 정상 설정 상태를 각각 확인합니다.
 - 텍스트 전용, 이미지 전용, 이미지 제한 초과와 깊게 생각하기 요청을 확인합니다.

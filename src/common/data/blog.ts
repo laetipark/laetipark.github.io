@@ -14,10 +14,6 @@ export const categories = [
 
 export type BlogCategory = (typeof categories)[number];
 
-export const featuredProjects = ['brawl-tree', 'orsem', 'chat-laetus'].flatMap(
-  (id) => projects.filter((project) => project.id === id),
-);
-
 function getTopic(title: string): BlogCategory {
   if (/프로그래머스|백준|코딩 테스트|algorithm|알고리즘/i.test(title))
     return '알고리즘';

@@ -8,7 +8,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 8px 24px;
-  padding-bottom: 16px;
+  padding-bottom: var(--space-2);
   border-bottom: 1px solid var(--border);
 }
 .navigation {
@@ -30,14 +30,14 @@
 }
 .hero {
   display: grid;
-  gap: 32px;
-  padding-top: 40px;
+  gap: var(--space-5);
+  padding-top: var(--space-6);
 }
 .introduction {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
+  gap: var(--space-3);
   min-width: 0;
 }
 .eyebrow {
@@ -47,36 +47,20 @@
   letter-spacing: 0.14em;
 }
 .name {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 14px;
   color: var(--text-main);
   font-size: var(--font-size-name);
+  line-height: 1.2;
   letter-spacing: -0.04em;
-}
-.name span {
-  color: var(--text-muted);
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: 0;
 }
 .headline {
   max-width: 460px;
   color: var(--text-main);
-  font-size: 20px;
+  font-size: clamp(17px, 2.6vw, 20px);
   line-height: 1.65;
   word-break: keep-all;
 }
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 24px;
-  margin-top: 8px;
-}
-.projectLink,
-.chatLink {
+.projectLink {
+  margin-top: var(--space-2);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -85,8 +69,6 @@
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-}
-.projectLink {
   padding: 10px 18px;
   border-radius: var(--radius);
   color: var(--button-primary-text);
@@ -96,15 +78,12 @@
   color: var(--button-primary-text);
   background: var(--button-primary-hover-bg);
 }
-.chatLink {
-  color: var(--text-muted);
-}
 .contacts {
   display: flex;
   flex-direction: column;
   min-width: 0;
   font-style: normal;
-  padding-top: 24px;
+  padding-top: var(--space-4);
   border-top: 1px solid var(--border);
 }
 .contactHeading {
@@ -145,7 +124,7 @@
     grid-template-columns: minmax(0, 1fr) 290px;
     align-items: end;
     gap: 32px;
-    padding-top: 48px;
+    padding-top: var(--space-8);
   }
   .contacts {
     padding: 0 0 4px;

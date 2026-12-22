@@ -15,7 +15,7 @@ import type {
 } from '../types/portfolio';
 
 export const profile = {
-  name: '박동훈',
+  name: 'Laetipark',
   blogIntro:
     '게임 전적과 시장 데이터로 웹 서비스를 만들며 배운 것들을 기록합니다.',
   bio: '아이디어가 한 장의 디자인으로 익어 가는 곳에서 일합니다.',
@@ -85,7 +85,7 @@ export const summaryCards: SummaryCard[] = [
         '데이터를 구조화하고 서비스의 동작을 구현하는 백엔드 개발에 관심이 있습니다.',
       ],
       [
-        '즐기던 게임의 공식 API로 Brawl Tree를 개발·배포하고, 실제 플레이어의 피드백을 바탕으로 안정화와 고도화를 이어갑니다.',
+        '즐기던 게임의 공식 API로 Brawl Tree를 만들고, 플레이어의 피드백을 받아 전적 조회 기능을 개선했습니다.',
       ],
     ],
   },

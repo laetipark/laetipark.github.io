@@ -40,13 +40,6 @@ export type SummaryCard = {
   studyRecords?: StudyRecord[];
 };
 
-export type ProjectStatusTone = 'development' | 'production';
-
-export type ProjectStatus = {
-  label: string;
-  tone: ProjectStatusTone;
-};
-
 export type ProjectFact = {
   label: string;
   values: string[];
@@ -61,8 +54,7 @@ export type ProjectStorySection = {
 
 export type ProjectLink = {
   label: string;
-  href: string;
-  external?: boolean;
+  href: `https://github.com/${string}/${string}`;
 };
 
 export type PortfolioProject = {
@@ -70,6 +62,7 @@ export type PortfolioProject = {
   title: string;
   category: ProjectCategory;
   featured?: boolean;
+  apiCollectionSummary?: string;
   summary: string;
   highlights: TextLine[];
   period?: string;
@@ -80,7 +73,6 @@ export type PortfolioProject = {
   imageAlt?: string;
   imageCaption?: string;
   role?: string;
-  statuses: ProjectStatus[];
   bullets: TextLine[];
   facts: ProjectFact[];
   story: ProjectStorySection[];

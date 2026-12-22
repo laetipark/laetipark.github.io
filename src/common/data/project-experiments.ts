@@ -15,6 +15,7 @@ export const experimentProjects: PortfolioProject[] = [
   {
     id: 'money-is-money',
     title: '돈이머니',
+    apiCollectionSummary: '월별 예산과 지출을 관리하는 API',
     category: 'backend',
     banner: moneyIsMoneyBanner,
     bannerAlt: '저금통과 예산 관리 애플리케이션 문구가 담긴 돈이머니 소개 배너',
@@ -29,7 +30,6 @@ export const experimentProjects: PortfolioProject[] = [
       ['비슷한 총예산을 가진 사용자의 카테고리별 예산 추천'],
       ['일일 지출 추천·현황 집계와 예약 이메일 알림'],
     ],
-    statuses: [],
     bullets: [
       ['JWT 인증과 사용자별 예산·지출 접근 권한 관리'],
       ['기간·카테고리·금액 조건으로 지출 조회 및 합계 계산'],
@@ -71,13 +71,13 @@ export const experimentProjects: PortfolioProject[] = [
       {
         label: 'GitHub',
         href: 'https://github.com/laetipark/money-is-money',
-        external: true,
       },
     ],
   },
   {
     id: 'lets-go-here',
     title: '여기가자',
+    apiCollectionSummary: '현재 위치 주변의 맛집을 추천하는 API',
     category: 'backend',
     banner: letsGoHereBanner,
     bannerAlt:
@@ -93,7 +93,6 @@ export const experimentProjects: PortfolioProject[] = [
       ['사용자 인증·위치 설정과 시군구 데이터 캐싱'],
     ],
     role: 'TypeORM 마이그레이션, 회원가입·JWT 로그인, 사용자 위치·추천 설정, 시군구 캐싱과 주변 맛집 조회',
-    statuses: [],
     bullets: [
       ['공공데이터 기반 음식점 목록 수집·갱신'],
       ['사용자 위치와 검색 조건에 맞는 음식점 목록 제공'],
@@ -135,13 +134,13 @@ export const experimentProjects: PortfolioProject[] = [
       {
         label: 'GitHub',
         href: 'https://github.com/laetipark/lets-go-here',
-        external: true,
       },
     ],
   },
   {
     id: 'feed-moa',
     title: '피드모아',
+    apiCollectionSummary: '여러 SNS의 게시물과 통계를 모아 보는 API',
     category: 'backend',
     banner: feedMoaBanner,
     bannerAlt:
@@ -158,7 +157,6 @@ export const experimentProjects: PortfolioProject[] = [
       ['마이그레이션·시드 스크립트로 데이터베이스 초기화'],
     ],
     role: '데이터베이스 마이그레이션·시드 생성, 회원가입 검증과 가입 승인용 인증 코드 발급',
-    statuses: [],
     bullets: [
       ['해시태그 검색, SNS 필터와 페이지네이션을 적용한 게시물 조회'],
       ['게시물 개수·조회수·좋아요·공유 횟수 통계'],
@@ -200,7 +198,6 @@ export const experimentProjects: PortfolioProject[] = [
       {
         label: 'GitHub',
         href: 'https://github.com/laetipark/feed-moa',
-        external: true,
       },
     ],
   },
@@ -209,7 +206,8 @@ export const experimentProjects: PortfolioProject[] = [
     title: 'Gowatch',
     category: 'bot',
     banner: gowatchBanner,
-    bannerAlt: '노란 바탕의 G·스톱워치 아이콘과 Gowatch 이름을 나란히 배치한 소개 배너',
+    bannerAlt:
+      '노란 바탕의 G·스톱워치 아이콘과 Gowatch 이름을 나란히 배치한 소개 배너',
     bannerCaption: '프로젝트 소개 배너 · AI 생성',
     image: gowatchLogo,
     imageAlt: '노란 바탕에 타이머 모양을 더한 Gowatch 봇 로고',
@@ -220,7 +218,6 @@ export const experimentProjects: PortfolioProject[] = [
       ['집중 타이머 시작·일시정지·재개·종료'],
       ['집중 시간과 음성채팅 기록을 보여주는 리더보드'],
     ],
-    statuses: [],
     bullets: [
       ['시·분·초 단위로 집중 타이머 설정'],
       ['진행 중인 집중 모드 참여자와 남은 시간 확인'],
@@ -256,7 +253,6 @@ export const experimentProjects: PortfolioProject[] = [
       {
         label: 'GitHub',
         href: 'https://github.com/laetipark/gowatch-bot',
-        external: true,
       },
     ],
   },
@@ -265,7 +261,8 @@ export const experimentProjects: PortfolioProject[] = [
     title: 'Blossom Bot',
     category: 'bot',
     banner: blossomBotBanner,
-    bannerAlt: '벚꽃 B 아이콘과 Blossom Bot 이름을 나란히 배치한 보라색 소개 배너',
+    bannerAlt:
+      '벚꽃 B 아이콘과 Blossom Bot 이름을 나란히 배치한 보라색 소개 배너',
     bannerCaption: '프로젝트 소개 배너 · AI 생성',
     image: blossomBotLogo,
     imageAlt: '보라색 바탕의 벚꽃과 B 문양으로 구성한 Blossom Discord 봇 로고',
@@ -276,7 +273,6 @@ export const experimentProjects: PortfolioProject[] = [
       ['플레이어 태그로 프로필과 트로피 정보 조회'],
       ['희귀도·역할군·성별 조건으로 랜덤 브롤러 선택'],
     ],
-    statuses: [],
     bullets: [
       ['도움말 명령으로 이용 안내 제공'],
       ['프로필 명령으로 플레이어 정보 확인'],
@@ -311,7 +307,6 @@ export const experimentProjects: PortfolioProject[] = [
       {
         label: 'GitHub',
         href: 'https://github.com/laetipark/brawltree-discord',
-        external: true,
       },
     ],
   },

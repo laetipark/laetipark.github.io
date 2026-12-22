@@ -1,26 +1,23 @@
 .toggle {
-  position: fixed;
-  right: 16px;
-  bottom: calc(16px + env(safe-area-inset-bottom));
-  z-index: 20;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 46px;
-  height: 46px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  border-radius: 50%;
   color: var(--text-main);
-  background: var(--surface-elevated-bg);
-  box-shadow: var(--shadow-soft);
+  background: var(--surface-bg);
 }
 .toggle:hover {
-  background: var(--surface-strong-bg);
-  border-color: var(--brand-dark);
+  color: var(--blog-accent);
+  background: var(--blog-selected);
 }
-@media (min-width: 768px) {
+@media (max-width: 479px) {
   .toggle {
-    right: 24px;
+    background: transparent;
+    border-color: transparent;
+    margin-right: -8px;
   }
 }

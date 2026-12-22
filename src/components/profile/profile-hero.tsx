@@ -1,6 +1,5 @@
 import {
   faArrowDown,
-  faArrowRight,
   faArrowUpRightFromSquare,
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -8,9 +7,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { profile } from '../../common/data/portfolio';
 import styles from '../../assets/styles/components/profile-hero.module.css';
 
-type ProfileHeroProps = { onOpenChat: () => void };
-
-export const ProfileHero = ({ onOpenChat }: ProfileHeroProps) => (
+export const ProfileHero = () => (
   <header className={styles.header}>
     <div className={styles.topbar}>
       <nav className={styles.navigation} aria-label={'포트폴리오 섹션'}>
@@ -22,35 +19,12 @@ export const ProfileHero = ({ onOpenChat }: ProfileHeroProps) => (
     </div>
     <div className={styles.hero} id={'top'}>
       <div className={styles.introduction}>
-        <p className={styles.eyebrow}>DEVELOPER · LAETIPARK</p>
-        <h1 className={styles.name}>
-          {profile.name}
-          <span>DongHun Park</span>
-        </h1>
+        <p className={styles.eyebrow}>DEVELOPER</p>
+        <h1 className={styles.name}>{profile.name}</h1>
         <p className={styles.headline}>{profile.headline}</p>
-        <div className={styles.actions}>
-          <a className={styles.projectLink} href={'#projects'}>
-            프로젝트 보기 <FontAwesomeIcon icon={faArrowDown} />
-          </a>
-          <a
-            className={styles.chatLink}
-            href={'/chat'}
-            onClick={(event) => {
-              if (
-                event.button === 0 &&
-                !event.metaKey &&
-                !event.ctrlKey &&
-                !event.shiftKey &&
-                !event.altKey
-              ) {
-                event.preventDefault();
-                onOpenChat();
-              }
-            }}
-          >
-            Chat Laetus <FontAwesomeIcon icon={faArrowRight} />
-          </a>
-        </div>
+        <a className={styles.projectLink} href={'#projects'}>
+          프로젝트 보기 <FontAwesomeIcon icon={faArrowDown} />
+        </a>
       </div>
       <address className={styles.contacts}>
         <p className={styles.contactHeading}>기록과 연결</p>

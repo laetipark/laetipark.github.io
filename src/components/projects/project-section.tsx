@@ -12,17 +12,11 @@ import { projects } from '../../common/data/portfolio';
 import type {
   PortfolioProject,
   ProjectCategory,
-  ProjectStatusTone,
 } from '../../common/types/portfolio';
 import { RichTextLine } from '../common/rich-text';
 import { Section } from '../common/section';
 
 import styles from '../../assets/styles/components/project-section.module.css';
-
-const statusClassName: Record<ProjectStatusTone, string> = {
-  development: styles.statusDevelopment,
-  production: styles.statusProduction,
-};
 
 const categoryLabels: Record<ProjectCategory, string> = {
   web: '웹 서비스',
@@ -41,61 +35,36 @@ const projectFilters: { id: ProjectFilter; label: string }[] = [
   { id: 'bot', label: categoryLabels.bot },
 ];
 
-type ProjectSectionProps = {
-  onOpenChat: () => void;
+const getProjectList = (filter: ProjectFilter) => {
+  const matches = projects.filter(
+    (project) => filter === 'all' || project.category === filter,
+  );
+  const individual = matches.filter((project) => !project.apiCollectionSummary);
+  const apiProjects = matches.filter((project) => project.apiCollectionSummary);
+
+  return {
+    featuredProjects: individual.filter((project) => project.featured),
+    otherProjects: individual.filter((project) => !project.featured),
+    apiProjects,
+    count: individual.length + (apiProjects.length > 0 ? 1 : 0),
+  };
 };
 
-const ProjectStatuses = ({ project }: { project: PortfolioProject }) => (
-  <span className={styles.statusList}>
-    {project.statuses.map((status) => (
-      <span
-        className={`${styles.status} ${statusClassName[status.tone]}`}
-        key={status.label}
-      >
-        {status.label}
-      </span>
-    ))}
-  </span>
-);
-
-const ProjectLinks = ({
-  project,
-  onOpenChat,
-}: { project: PortfolioProject } & ProjectSectionProps) => (
+const ProjectLinks = ({ project }: { project: PortfolioProject }) => (
   <>
-    {project.links.map((link) => {
-      const isExternal = link.external ?? link.href.startsWith('http');
-
-      return (
-        <a
-          className={styles.serviceLink}
-          key={link.href}
-          href={link.href}
-          target={isExternal ? '_blank' : undefined}
-          rel={isExternal ? 'noreferrer' : undefined}
-          aria-label={`${project.title} ${link.label}`}
-          onClick={(event) => {
-            if (
-              !isExternal &&
-              link.href === '/chat' &&
-              event.button === 0 &&
-              !event.metaKey &&
-              !event.ctrlKey &&
-              !event.shiftKey &&
-              !event.altKey
-            ) {
-              event.preventDefault();
-              onOpenChat();
-            }
-          }}
-        >
-          <span>{link.label}</span>
-          <FontAwesomeIcon
-            icon={isExternal ? faArrowUpRightFromSquare : faArrowRight}
-          />
-        </a>
-      );
-    })}
+    {project.links.map((link) => (
+      <a
+        className={styles.projectLink}
+        key={link.href}
+        href={link.href}
+        target={'_blank'}
+        rel={'noreferrer'}
+        aria-label={`${project.title} ${link.label}`}
+      >
+        <span>{link.label}</span>
+        <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+      </a>
+    ))}
   </>
 );
 
@@ -124,7 +93,7 @@ const ProjectModalMedia = ({
       <figcaption className={styles.imageCaption}>{caption}</figcaption>
     )}
     <a
-      className={styles.serviceLink}
+      className={styles.projectLink}
       href={source}
       target={'_blank'}
       rel={'noreferrer'}
@@ -136,12 +105,12 @@ const ProjectModalMedia = ({
   </figure>
 );
 
-type ProjectModalProps = ProjectSectionProps & {
+type ProjectModalProps = {
   project: PortfolioProject;
   onClose: () => void;
 };
 
-export const ProjectModal = ({ project, onClose, onOpenChat }: ProjectModalProps) => {
+export const ProjectModal = ({ project, onClose }: ProjectModalProps) => {
   const dialogRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -228,14 +197,9 @@ export const ProjectModal = ({ project, onClose, onOpenChat }: ProjectModalProps
             >
               {project.title}
             </h2>
-            <div className={styles.metadata}>
-              {project.period && (
-                <p className={styles.period}>{project.period}</p>
-              )}
-              {project.statuses.length > 0 && (
-                <ProjectStatuses project={project} />
-              )}
-            </div>
+            {project.period && (
+              <p className={styles.period}>{project.period}</p>
+            )}
           </div>
           <button
             className={styles.closeButton}
@@ -323,7 +287,7 @@ export const ProjectModal = ({ project, onClose, onOpenChat }: ProjectModalProps
           )}
           {project.links.length > 0 && (
             <nav className={styles.dialogLinks} aria-label={'프로젝트 링크'}>
-              <ProjectLinks project={project} onOpenChat={onOpenChat} />
+              <ProjectLinks project={project} />
             </nav>
           )}
         </div>
@@ -333,18 +297,33 @@ export const ProjectModal = ({ project, onClose, onOpenChat }: ProjectModalProps
   );
 };
 
-type ProjectCardProps = ProjectSectionProps & {
+type ProjectActionsProps = {
   project: PortfolioProject;
-  compact?: boolean;
   onOpen: (id: string) => void;
 };
 
-const ProjectCard = ({
-  project,
-  compact = false,
-  onOpen,
-  onOpenChat,
-}: ProjectCardProps) => {
+const ProjectActions = ({ project, onOpen }: ProjectActionsProps) => (
+  <div className={styles.actions}>
+    <button
+      className={styles.detailButton}
+      type={'button'}
+      aria-label={`${project.title} 상세 보기`}
+      aria-haspopup={'dialog'}
+      onClick={() => onOpen(project.id)}
+    >
+      <span>상세 보기</span>
+      <FontAwesomeIcon icon={faArrowRight} />
+    </button>
+    <ProjectLinks project={project} />
+  </div>
+);
+
+type ProjectPreviewProps = {
+  project: PortfolioProject;
+  compact?: boolean;
+};
+
+const ProjectPreview = ({ project, compact }: ProjectPreviewProps) => {
   const previewSource = project.banner ?? project.image;
   const previewAlt = project.banner
     ? (project.bannerAlt ?? `${project.title} 배너`)
@@ -353,95 +332,119 @@ const ProjectCard = ({
     ? project.bannerCaption
     : project.imageCaption;
 
+  if (!previewSource) {
+    return null;
+  }
+
   return (
-    <article
-      className={`${styles.card} ${
-        compact ? styles.compactCard : styles.featuredCard
-      } ${!previewSource ? styles.textCard : ''}`}
-      aria-labelledby={`${project.id}-title`}
+    <figure
+      className={`${styles.visual} ${compact ? styles.compactVisual : ''}`}
     >
-      {previewSource && (
-        <figure
-          className={`${styles.visual} ${compact ? styles.compactVisual : ''}`}
-        >
-          <img
-            className={styles.thumbnail}
-            src={previewSource}
-            alt={previewAlt}
-            loading={'lazy'}
-          />
-          {previewCaption && (
-            <figcaption className={styles.imageCaption}>
-              {previewCaption}
-            </figcaption>
-          )}
-        </figure>
+      <img
+        className={styles.thumbnail}
+        src={previewSource}
+        alt={previewAlt}
+        loading={'lazy'}
+      />
+      {previewCaption && (
+        <figcaption className={styles.imageCaption}>
+          {previewCaption}
+        </figcaption>
       )}
-      <div className={styles.cardBody}>
-        <div className={styles.metadata}>
-          <span className={styles.category}>
-            {categoryLabels[project.category]}
-          </span>
-          {project.period && <p className={styles.period}>{project.period}</p>}
-          {project.statuses.length > 0 && <ProjectStatuses project={project} />}
-        </div>
-        <div className={styles.cardHeading}>
-          <h3 className={styles.cardTitle} id={`${project.id}-title`}>
-            {project.title}
-          </h3>
-        </div>
-        <p className={styles.summary}>{project.summary}</p>
-        {project.highlights.length > 0 && (
-          <ul className={styles.highlights}>
-            {project.highlights.map((line, index) => (
-              <li key={`${project.id}-highlight-${index}`}>
-                <RichTextLine line={line} />
-              </li>
-            ))}
-          </ul>
-        )}
-        {project.facts.length > 0 && (
-          <ul className={styles.chipList} aria-label={'사용 기술'}>
-            {project.facts.flatMap((fact) =>
-              fact.values.map((value) => (
-                <li className={styles.chip} key={`${fact.label}-${value}`}>
-                  {value}
-                </li>
-              )),
-            )}
-          </ul>
-        )}
-        <div className={styles.actions}>
-          <button
-            className={styles.detailButton}
-            type={'button'}
-            aria-label={`${project.title} 상세 보기`}
-            aria-haspopup={'dialog'}
-            onClick={() => onOpen(project.id)}
-          >
-            <span>상세 보기</span>
-            <FontAwesomeIcon icon={faArrowRight} />
-          </button>
-          <ProjectLinks project={project} onOpenChat={onOpenChat} />
-        </div>
-      </div>
-    </article>
+    </figure>
   );
 };
 
-export const ProjectSection = ({ onOpenChat }: ProjectSectionProps) => {
+const ProjectCard = ({
+  project,
+  compact = false,
+  onOpen,
+}: ProjectActionsProps & { compact?: boolean }) => (
+  <article
+    className={`${styles.card} ${
+      compact ? styles.compactCard : styles.featuredCard
+    } ${!project.banner && !project.image ? styles.textCard : ''}`}
+    aria-labelledby={`${project.id}-title`}
+  >
+    <ProjectPreview project={project} compact={compact} />
+    <div className={styles.cardBody}>
+      <div className={styles.metadata}>
+        <span className={styles.category}>
+          {categoryLabels[project.category]}
+        </span>
+        {project.period && <p className={styles.period}>{project.period}</p>}
+      </div>
+      <div className={styles.cardHeading}>
+        <h3 className={styles.cardTitle} id={`${project.id}-title`}>
+          {project.title}
+        </h3>
+      </div>
+      <p className={styles.summary}>{project.summary}</p>
+      {project.highlights.length > 0 && (
+        <ul className={styles.highlights}>
+          {project.highlights.map((line, index) => (
+            <li key={`${project.id}-highlight-${index}`}>
+              <RichTextLine line={line} />
+            </li>
+          ))}
+        </ul>
+      )}
+      {project.facts.length > 0 && (
+        <ul className={styles.chipList} aria-label={'사용 기술'}>
+          {project.facts.flatMap((fact) =>
+            fact.values.map((value) => (
+              <li className={styles.chip} key={`${fact.label}-${value}`}>
+                {value}
+              </li>
+            )),
+          )}
+        </ul>
+      )}
+      <ProjectActions project={project} onOpen={onOpen} />
+    </div>
+  </article>
+);
+
+const ApiProjectCollection = ({
+  items,
+  onOpen,
+}: {
+  items: PortfolioProject[];
+  onOpen: (id: string) => void;
+}) => (
+  <article
+    className={`${styles.card} ${styles.apiCollection}`}
+    aria-labelledby={'api-projects-title'}
+  >
+    <header>
+      <p className={styles.category}>{categoryLabels.backend}</p>
+      <h3 className={styles.cardTitle} id={'api-projects-title'}>
+        API 개발 프로젝트 모음
+      </h3>
+    </header>
+    <ul className={styles.apiList}>
+      {items.map((project) => (
+        <li key={project.id} className={styles.apiItem}>
+          <ProjectPreview project={project} compact />
+          <h4 className={styles.detailTitle} id={`${project.id}-title`}>
+            {project.title}
+          </h4>
+          <p className={styles.summary}>{project.apiCollectionSummary}</p>
+          <ProjectActions project={project} onOpen={onOpen} />
+        </li>
+      ))}
+    </ul>
+  </article>
+);
+
+export const ProjectSection = () => {
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>('all');
   const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
   const activeProject = projects.find(
     (project) => project.id === activeProjectId,
   );
-  const filteredProjects = projects.filter(
-    (project) => activeFilter === 'all' || project.category === activeFilter,
-  );
-  const featuredProjects = filteredProjects.filter(
-    (project) => project.featured,
-  );
-  const otherProjects = filteredProjects.filter((project) => !project.featured);
+  const { featuredProjects, otherProjects, apiProjects, count } =
+    getProjectList(activeFilter);
   const closeProject = useCallback(() => setActiveProjectId(null), []);
 
   return (
@@ -453,10 +456,7 @@ export const ProjectSection = ({ onOpenChat }: ProjectSectionProps) => {
           aria-label={'프로젝트 종류'}
         >
           {projectFilters.map((filter) => {
-            const count = projects.filter(
-              (project) =>
-                filter.id === 'all' || project.category === filter.id,
-            ).length;
+            const { count: filterCount } = getProjectList(filter.id);
 
             return (
               <button
@@ -468,7 +468,7 @@ export const ProjectSection = ({ onOpenChat }: ProjectSectionProps) => {
                 onClick={() => setActiveFilter(filter.id)}
               >
                 <span>{filter.label}</span>
-                <span className={styles.filterCount}>{count}</span>
+                <span className={styles.filterCount}>{filterCount}</span>
               </button>
             );
           })}
@@ -478,7 +478,7 @@ export const ProjectSection = ({ onOpenChat }: ProjectSectionProps) => {
           aria-live={'polite'}
           aria-atomic={'true'}
         >
-          {filteredProjects.length}개 프로젝트
+          총 {count}개 항목
         </p>
       </div>
       <div className={styles.collection} id={'project-list'}>
@@ -489,36 +489,40 @@ export const ProjectSection = ({ onOpenChat }: ProjectSectionProps) => {
                 key={project.id}
                 project={project}
                 onOpen={setActiveProjectId}
-                onOpenChat={onOpenChat}
               />
             ))}
           </div>
         )}
         {otherProjects.length > 0 && (
-          <div className={styles.compactGrid}>
+          <div
+            className={
+              otherProjects.length > 1 ? styles.compactGrid : styles.grid
+            }
+          >
             {otherProjects.map((project) => (
               <ProjectCard
                 key={project.id}
                 project={project}
-                compact
+                compact={otherProjects.length > 1}
                 onOpen={setActiveProjectId}
-                onOpenChat={onOpenChat}
               />
             ))}
           </div>
         )}
-        {filteredProjects.length === 0 && (
+        {apiProjects.length > 0 && (
+          <ApiProjectCollection
+            items={apiProjects}
+            onOpen={setActiveProjectId}
+          />
+        )}
+        {count === 0 && (
           <p className={styles.emptyState}>
             이 종류에 등록된 프로젝트가 없습니다.
           </p>
         )}
       </div>
       {activeProject && (
-        <ProjectModal
-          project={activeProject}
-          onClose={closeProject}
-          onOpenChat={onOpenChat}
-        />
+        <ProjectModal project={activeProject} onClose={closeProject} />
       )}
     </Section>
   );

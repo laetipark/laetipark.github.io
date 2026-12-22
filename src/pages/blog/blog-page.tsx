@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
 import {
@@ -15,12 +15,9 @@ import { loadBlogPosts } from '../../common/api/blog';
 import {
   categories,
   describePost,
-  featuredProjects,
   type BlogCategory,
 } from '../../common/data/blog';
 import { profile } from '../../common/data/portfolio';
-import type { PortfolioProject } from '../../common/types/portfolio';
-import { ProjectModal } from '../../components/projects/project-section';
 import styles from '../../assets/styles/pages/blog-page.module.css';
 
 const pageSize = 10;
@@ -50,19 +47,15 @@ function PostCover({ post }: { post: ReturnType<typeof describePost> }) {
       : /백준|교과서/.test(post.title)
         ? styles.books
         : topicCovers[post.category];
-  // BLEX는 외부 사이트의 JPG·PNG 참조를 차단하므로 로컬 주제별 표지를 사용한다.
-  const banner = post.category === '프로젝트' ? post.project?.banner : null;
-  const image =
-    banner ?? (post.imageUrl?.endsWith('.webp') ? post.imageUrl : null);
   return (
     <span className={`${styles.cover} ${cover}`} aria-hidden="true">
-      {image && (
+      {post.imageUrl && (
         <img
-          key={image}
-          src={image}
+          key={post.imageUrl}
+          referrerPolicy="no-referrer"
+          src={post.imageUrl}
           alt=""
           loading="lazy"
-          className={banner ? styles.projectCover : undefined}
           onError={(event) => {
             event.currentTarget.hidden = true;
           }}
@@ -72,14 +65,7 @@ function PostCover({ post }: { post: ReturnType<typeof describePost> }) {
   );
 }
 
-function PostRow({
-  post,
-  onOpenProject,
-}: {
-  post: ReturnType<typeof describePost>;
-  onOpenProject: (project: PortfolioProject) => void;
-}) {
-  const { project } = post;
+function PostRow({ post }: { post: ReturnType<typeof describePost> }) {
   return (
     <article className={styles.post}>
       <a
@@ -91,29 +77,18 @@ function PostRow({
         <h3>{post.title}</h3>
         {post.summary && <p>{post.summary}</p>}
         <PostCover post={post} />
+        <div className={styles.meta}>
+          <span className={styles.topic}>{post.category}</span>
+          <time dateTime={post.publishedAt}>
+            {postDate.format(new Date(post.publishedAt))}
+          </time>
+          {post.readTime !== null && (
+            <span>
+              <FontAwesomeIcon icon={faClock} /> {post.readTime}분
+            </span>
+          )}
+        </div>
       </a>
-      <div className={styles.meta}>
-        <span className={styles.topic}>{post.category}</span>
-        <time dateTime={post.publishedAt}>
-          {postDate.format(new Date(post.publishedAt))}
-        </time>
-        {post.readTime !== null && (
-          <span>
-            <FontAwesomeIcon icon={faClock} /> {post.readTime}분
-          </span>
-        )}
-      </div>
-      {project && (
-        <button
-          className={styles.related}
-          type="button"
-          aria-haspopup="dialog"
-          onClick={() => onOpenProject(project)}
-        >
-          {post.connection} · {project.title.split(' · ')[0]}
-          <FontAwesomeIcon icon={faChevronRight} />
-        </button>
-      )}
     </article>
   );
 }
@@ -162,7 +137,7 @@ function Pagination({
 
 type Feed = Awaited<ReturnType<typeof loadBlogPosts>>;
 
-export const BlogPage = ({ onOpenChat }: { onOpenChat: () => void }) => {
+export const BlogPage = () => {
   const [feed, setFeed] = useState<Feed | null>(null);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -170,8 +145,6 @@ export const BlogPage = ({ onOpenChat }: { onOpenChat: () => void }) => {
   const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
-  const [project, setProject] = useState<PortfolioProject | null>(null);
-  const closeProject = useCallback(() => setProject(null), []);
   const heading = useRef<HTMLHeadingElement>(null);
   const categoryToggle = useRef<HTMLButtonElement>(null);
 
@@ -218,33 +191,13 @@ export const BlogPage = ({ onOpenChat }: { onOpenChat: () => void }) => {
       <section className={styles.hero} aria-labelledby="blog-heading">
         <h1 id="blog-heading">{profile.name}의 개발 블로그</h1>
         <p>{profile.blogIntro}</p>
-        <div
-          className={styles.projectLinks}
-          role="group"
-          aria-label="대표 프로젝트"
-        >
-          {featuredProjects.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              aria-haspopup="dialog"
-              onClick={() => setProject(item)}
-            >
-              {item.title.split(' · ')[0]}{' '}
-              <FontAwesomeIcon icon={faChevronRight} />
-            </button>
-          ))}
-        </div>
       </section>
       <div className={styles.layout}>
         <aside aria-label="글쓴이와 카테고리">
           <div className={styles.profile}>
             <div className={styles.identity}>
               <span className={styles.avatar} aria-hidden="true" />
-              <div>
-                <strong>{profile.name}</strong>
-                <p>@laetipark</p>
-              </div>
+              <strong>{profile.name}</strong>
             </div>
             <p className={styles.bio}>{profile.bio}</p>
             <div className={styles.social}>
@@ -355,7 +308,7 @@ export const BlogPage = ({ onOpenChat }: { onOpenChat: () => void }) => {
           )}
           <div id="blog-posts">
             {visiblePosts.map((post) => (
-              <PostRow key={post.url} post={post} onOpenProject={setProject} />
+              <PostRow key={post.url} post={post} />
             ))}
           </div>
           {feed && !results.length && (
@@ -392,13 +345,6 @@ export const BlogPage = ({ onOpenChat }: { onOpenChat: () => void }) => {
           )}
         </section>
       </div>
-      {project && (
-        <ProjectModal
-          project={project}
-          onClose={closeProject}
-          onOpenChat={onOpenChat}
-        />
-      )}
     </>
   );
 };

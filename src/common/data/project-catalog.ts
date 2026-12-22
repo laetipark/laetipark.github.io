@@ -23,26 +23,15 @@ export const projects: PortfolioProject[] = [
       ['병렬 스케줄러로 수집한 게임 데이터를 REST API로 연결'],
       ['플레이어 검색·전투 기록·맵 통계를 하나의 화면 흐름으로 구성'],
     ],
-    period: '2023. 06 ~',
+    period: '2023. 06 시작',
     banner: brawlTreeBanner,
     bannerAlt: 'Brawl Tree 가로형 브랜드 로고',
     bannerCaption: '프로젝트의 가로형 로고',
     image: brawlTreeImage,
     imageAlt: 'Brawl Tree 전적 조회 서비스 화면',
     imageCaption: '기존 포트폴리오에 수록된 서비스 화면',
-    statuses: [
-      { label: '개발 중', tone: 'development' },
-      { label: '운영 중', tone: 'production' },
-    ],
     bullets: [
-      [
-        {
-          text: '브롤스타즈 공식 API',
-          href: 'https://developer.brawlstars.com/',
-          external: true,
-        },
-        ' 기반 게임 데이터 조회',
-      ],
+      ['브롤스타즈 공식 API 기반 게임 데이터 조회'],
       ['플레이어 검색, 프로필, 보유 브롤러와 전투 기록 조회'],
       ['브롤러·맵별 통계와 현재·다음 이벤트 로테이션 확인'],
       ['플레이어·클럽·브롤러별 랭킹과 지역별 소식 탐색'],
@@ -97,7 +86,6 @@ export const projects: PortfolioProject[] = [
     image: sexynogiImage,
     imageAlt: '픽셀 캐릭터와 Sexynogi 이름이 있는 프로젝트 대표 이미지',
     imageCaption: '프로젝트 브랜드 썸네일',
-    statuses: [],
     bullets: [
       ['게시판·갤러리와 길드 활동, 캐릭터별 할 일 관리'],
       ['아이템·거래·제작 정보 탐색'],
@@ -151,7 +139,6 @@ export const projects: PortfolioProject[] = [
     image: uninoteImage,
     imageAlt: '학년별 노드가 연결된 UNINOTE 마인드맵 화면',
     imageCaption: '웹 저장소의 로드맵 사용 안내 화면',
-    statuses: [],
     bullets: [
       ['마인드맵 노드 추가·이동·편집과 자동 저장'],
       ['노드별 설명과 첨부 파일 업로드·다운로드'],
@@ -203,7 +190,6 @@ export const projects: PortfolioProject[] = [
     image: mountainImage,
     imageAlt: '산등성이 앱 로고',
     imageCaption: '저장소의 앱 로고',
-    statuses: [],
     bullets: [
       ['현재 위치를 기준으로 주변 산과 날씨 확인'],
       ['지역·시점 조건으로 산불 위험 예보 조회'],
@@ -244,16 +230,8 @@ export const projects: PortfolioProject[] = [
     image: blossomStatsImage,
     imageAlt: 'Blossom Stats 전적 조회 서비스 화면',
     imageCaption: '기존 포트폴리오에 수록된 서비스 화면',
-    statuses: [{ label: '운영 중', tone: 'production' }],
     bullets: [
-      [
-        {
-          text: '브롤스타즈 공식 API',
-          href: 'https://developer.brawlstars.com/',
-          external: true,
-        },
-        '에서 플레이어 정보와 전투 기록 수집',
-      ],
+      ['브롤스타즈 공식 API에서 플레이어 정보와 전투 기록 수집'],
       ['플레이어 프로필, 전투 맵과 브롤러별 통계 확인'],
     ],
     facts: [

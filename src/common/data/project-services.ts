@@ -25,7 +25,6 @@ export const serviceProjects: PortfolioProject[] = [
       ['Python 수집 워커와 BullMQ 작업 큐를 연결한 데이터 처리'],
       ['공시·종목 차트·개인 및 공유 관심 목록을 하나의 화면 흐름으로 구성'],
     ],
-    statuses: [],
     bullets: [
       ['국내외 공시와 내부자 소유변동, 정정 연결 및 검토 상태 탐색'],
       ['종목 가격 차트와 공시·뉴스 이벤트, 관심 목록과 통합 검색'],
@@ -59,14 +58,8 @@ export const serviceProjects: PortfolioProject[] = [
     ],
     links: [
       {
-        label: '서비스 방문',
-        href: 'https://orsem.laetipark.me',
-        external: true,
-      },
-      {
         label: 'GitHub',
         href: 'https://github.com/laetipark/orsem',
-        external: true,
       },
     ],
   },
@@ -87,7 +80,6 @@ export const serviceProjects: PortfolioProject[] = [
       ['제작·시험·검수·공개로 이어지는 게임 제작 스튜디오'],
       ['Java 서버의 규칙 판정과 역할별 자료 열람 제어'],
     ],
-    statuses: [],
     bullets: [
       ['작품 탐색, 방 생성·참가, 조건별 자동 매칭과 플레이 기록'],
       ['역할·단서·조사·투표·엔딩 및 카드·말·주사위를 활용하는 게임 진행'],
@@ -127,14 +119,8 @@ export const serviceProjects: PortfolioProject[] = [
     ],
     links: [
       {
-        label: '서비스 방문',
-        href: 'https://mystery.laetipark.me',
-        external: true,
-      },
-      {
         label: 'GitHub',
         href: 'https://github.com/laetipark/mystery-mango',
-        external: true,
       },
     ],
   },
@@ -156,7 +142,6 @@ export const serviceProjects: PortfolioProject[] = [
       ['대화 ID를 통한 기록 저장·조회와 이어지는 질문 처리'],
       ['이미지 입력 정규화와 모델 응답의 오류·반복 패턴 검증'],
     ],
-    statuses: [],
     bullets: [
       ['새 대화 생성, 기존 대화 이어가기 및 저장 메시지 조회'],
       ['텍스트·이미지 입력과 깊게 생각하기 옵션 전달'],
@@ -189,11 +174,9 @@ export const serviceProjects: PortfolioProject[] = [
       },
     ],
     links: [
-      { label: '채팅 체험', href: '/chat', external: false },
       {
         label: 'GitHub',
         href: 'https://github.com/laetipark/laetipark-api',
-        external: true,
       },
     ],
   },
