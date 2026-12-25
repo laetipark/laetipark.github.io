@@ -1,5 +1,6 @@
 .app {
   --shell-top-space: 16px;
+  --banner-gap: clamp(16px, 2vw, var(--space-6));
   --shell-bottom-space: calc(36px + env(safe-area-inset-bottom));
   display: flex;
   flex: 1 0 auto;
@@ -19,7 +20,7 @@
   margin-top: clamp(32px, 4.5vw, var(--space-12));
 }
 .portfolio > section:first-of-type {
-  margin-top: clamp(24px, 3vw, var(--space-8));
+  margin-top: clamp(var(--space-4), 3vw, var(--space-8));
 }
 .history {
   display: grid;
@@ -59,7 +60,10 @@
 }
 
 .blog {
-  gap: clamp(16px, 2vw, var(--space-6));
+  gap: var(--banner-gap);
+}
+.portfolio .masthead {
+  margin-bottom: var(--banner-gap);
 }
 .masthead,
 .brand,

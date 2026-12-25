@@ -18,6 +18,7 @@ import {
   type BlogCategory,
 } from '../../common/data/blog';
 import { profile } from '../../common/data/portfolio';
+import { PageBanner } from '../../components/common/page-banner';
 import avatar from '../../assets/styles/components/profile-avatar.module.css';
 import styles from '../../assets/styles/pages/blog-page.module.css';
 
@@ -198,10 +199,11 @@ export const BlogPage = () => {
 
   return (
     <>
-      <section className={styles.hero} aria-labelledby="blog-heading">
-        <h1 id="blog-heading">{profile.name}의 개발 블로그</h1>
-        <p>{profile.blogIntro}</p>
-      </section>
+      <PageBanner
+        headingId="blog-heading"
+        title={`${profile.name}의 개발 블로그`}
+        description={profile.blogIntro}
+      />
       <div className={styles.layout}>
         <aside aria-label="글쓴이와 카테고리">
           <div className={styles.profile}>

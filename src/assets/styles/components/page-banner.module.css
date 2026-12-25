@@ -1,0 +1,65 @@
+.banner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: var(--sky-text);
+  background: var(--sky-bg) url('../../blog-workspace.webp') center 66% / cover
+    no-repeat;
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-height: clamp(192px, 21vw, 226px);
+  justify-content: center;
+  padding: var(--space-4) var(--space-4) clamp(24px, 240px - 39vw, 88px);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.025em;
+}
+.banner h1 {
+  font-size: clamp(21px, 5.9vw, 24px);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+}
+.banner p {
+  max-width: 19em;
+  margin-top: var(--space-2);
+  font-size: var(--font-size-small);
+  text-wrap: balance;
+}
+@media (width < 580px) {
+  .banner {
+    background: var(--sky-bg);
+    isolation: isolate;
+    position: relative;
+  }
+  .banner::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: clamp(0px, 196px - 34vw, 76px) 0 0;
+    background: url('../../blog-workspace.webp') center 66% / cover;
+    mask-image: linear-gradient(
+      transparent,
+      black clamp(0px, 130px - 22vw, 42px)
+    );
+  }
+}
+@media (min-width: 580px) {
+  .banner {
+    padding: var(--space-4) 43% var(--space-6) 4%;
+  }
+  .banner h1 {
+    font-size: clamp(24px, 4.1vw, 28px);
+  }
+}
+@media (min-width: 768px) {
+  .banner {
+    padding: 2% 45% 3% 5%;
+  }
+  .banner h1 {
+    font-size: clamp(28px, 3.3vw, 36px);
+  }
+  .banner p {
+    font-size: var(--font-size-body);
+    line-height: 1.6;
+  }
+}

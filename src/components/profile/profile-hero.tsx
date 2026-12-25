@@ -1,15 +1,23 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 import { profile } from '../../common/data/portfolio';
-import avatar from '../../assets/styles/components/profile-avatar.module.css';
+import { PageBanner } from '../common/page-banner';
 import styles from '../../assets/styles/components/profile-hero.module.css';
 
 export const ProfileHero = () => (
-  <header id="top" className={styles.header}>
-    <div className={styles.hero}>
-      <span className={avatar.image} aria-hidden="true" />
-      <h1 className={styles.name}>{profile.name}</h1>
-      <p className={styles.headline}>{profile.headline}</p>
+  <header id="top">
+    <PageBanner
+      headingId="portfolio-heading"
+      title={`${profile.name}의 포트폴리오`}
+      description={profile.headline}
+    />
+    <div className={styles.toolbar}>
+      <nav className={styles.navigation} aria-label="포트폴리오 섹션">
+        <a href="#projects">프로젝트</a>
+        <a href="#about">소개</a>
+        <a href="#skills">기술</a>
+        <a href="#history">이력</a>
+      </nav>
       <address className={styles.contacts}>
         {profile.contacts.map((contact) => (
           <a
@@ -26,11 +34,5 @@ export const ProfileHero = () => (
         ))}
       </address>
     </div>
-    <nav className={styles.navigation} aria-label="포트폴리오 섹션">
-      <a href="#projects">프로젝트</a>
-      <a href="#about">소개</a>
-      <a href="#skills">기술</a>
-      <a href="#history">이력</a>
-    </nav>
   </header>
 );

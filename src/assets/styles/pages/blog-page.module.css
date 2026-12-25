@@ -1,29 +1,3 @@
-.hero {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  color: var(--sky-text);
-  background: var(--sky-bg) url('../../blog-workspace.webp') center 66% / cover
-    no-repeat;
-  border-radius: var(--radius);
-  overflow: hidden;
-  min-height: clamp(192px, 21vw, 226px);
-  justify-content: center;
-  padding: var(--space-4) var(--space-4) clamp(24px, 240px - 39vw, 88px);
-  word-break: keep-all;
-  letter-spacing: -0.025em;
-}
-.hero h1 {
-  font-size: clamp(21px, 5.9vw, 24px);
-  font-weight: 750;
-  letter-spacing: -0.045em;
-}
-.hero p {
-  max-width: 25em;
-  margin-top: var(--space-2);
-  font-size: var(--font-size-small);
-  text-wrap: balance;
-}
 .notice button,
 .empty button,
 .pagination button,
@@ -408,30 +382,8 @@
   .meta {
     column-gap: var(--space-2);
   }
-  .hero {
-    background: var(--sky-bg);
-    isolation: isolate;
-    position: relative;
-  }
-  .hero::after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: clamp(0px, 196px - 34vw, 76px) 0 0;
-    background: url('../../blog-workspace.webp') center 66% / cover;
-    mask-image: linear-gradient(
-      transparent,
-      black clamp(0px, 130px - 22vw, 42px)
-    );
-  }
 }
 @media (min-width: 580px) {
-  .hero {
-    padding: var(--space-4) 43% var(--space-6) 4%;
-  }
-  .hero h1 {
-    font-size: clamp(24px, 4.1vw, 28px);
-  }
   .postLink {
     grid-template-columns: minmax(0, 1fr) 140px;
     column-gap: var(--space-6);
@@ -449,17 +401,6 @@
   }
 }
 @media (min-width: 768px) {
-  .hero {
-    padding: 2% 45% 3% 5%;
-  }
-  .hero h1 {
-    font-size: clamp(28px, 3.3vw, 36px);
-  }
-  .hero p {
-    font-size: var(--font-size-body);
-    max-width: 23em;
-    line-height: 1.6;
-  }
   .layout {
     margin-top: var(--space-2);
     grid-template-columns: 188px minmax(0, 1fr);
