@@ -1,7 +1,10 @@
 .list {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: clamp(24px, 3vw, var(--space-8));
 }
 .item {
   position: relative;

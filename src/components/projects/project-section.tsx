@@ -314,7 +314,11 @@ const ProjectActions = ({ project, onOpen }: ProjectActionsProps) => (
       <span>상세 보기</span>
       <FontAwesomeIcon icon={faArrowRight} />
     </button>
-    <ProjectLinks project={project} />
+    {project.links.length > 0 && (
+      <div className={styles.repositoryLinks}>
+        <ProjectLinks project={project} />
+      </div>
+    )}
   </div>
 );
 
@@ -341,7 +345,7 @@ const ProjectPreview = ({ project, compact }: ProjectPreviewProps) => {
       className={`${styles.visual} ${compact ? styles.compactVisual : ''}`}
     >
       <img
-        className={styles.thumbnail}
+        className={`${styles.thumbnail} ${project.id === 'brawl-tree' ? styles.wordmark : ''}`}
         src={previewSource}
         alt={previewAlt}
         loading={'lazy'}
@@ -400,8 +404,8 @@ const ProjectCard = ({
           )}
         </ul>
       )}
-      <ProjectActions project={project} onOpen={onOpen} />
     </div>
+    <ProjectActions project={project} onOpen={onOpen} />
   </article>
 );
 

@@ -6,16 +6,24 @@
   flex-direction: column;
   width: min(100% - 32px, var(--content-width));
   min-width: 0;
-  gap: var(--space-16);
   margin: 0 auto;
   padding: var(--shell-top-space) 0 var(--shell-bottom-space);
 }
+.portfolio,
 .chat {
   gap: 0;
 }
+.portfolio > section,
+.portfolio > .history,
+.portfolio > .footer {
+  margin-top: clamp(32px, 4.5vw, var(--space-12));
+}
+.portfolio > section:first-of-type {
+  margin-top: clamp(24px, 3vw, var(--space-8));
+}
 .history {
   display: grid;
-  gap: var(--space-12);
+  gap: clamp(32px, 4.5vw, var(--space-12));
   scroll-margin-top: 24px;
 }
 .footer {
@@ -51,7 +59,7 @@
 }
 
 .blog {
-  gap: var(--space-6);
+  gap: clamp(16px, 2vw, var(--space-6));
 }
 .masthead,
 .brand,
@@ -62,9 +70,6 @@
 }
 .masthead {
   gap: var(--space-4);
-}
-.portfolio .masthead {
-  margin-bottom: calc(-1 * var(--space-12));
 }
 .brand {
   gap: 10px;
@@ -92,6 +97,8 @@
 }
 .masthead nav a {
   min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
   position: relative;
   font-size: var(--font-size-small);
   font-weight: 500;
@@ -140,8 +147,5 @@
   }
   .masthead nav a {
     font-size: clamp(13px, 3.55vw, 14px);
-  }
-  .blog {
-    gap: var(--space-4);
   }
 }

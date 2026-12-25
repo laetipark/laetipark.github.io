@@ -3,7 +3,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 20px;
+  gap: var(--space-2) var(--space-4);
 }
 
 .filters {
@@ -25,6 +25,7 @@
   background: var(--surface-bg);
   font-size: 14px;
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .filterButton:hover {
@@ -51,7 +52,8 @@
 .collection,
 .grid {
   display: grid;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
 }
 
 .compactGrid {
@@ -61,7 +63,9 @@
 }
 
 .card {
+  --card-padding: var(--space-4);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--border);
@@ -74,9 +78,9 @@
   flex-direction: column;
   justify-content: center;
   min-width: 0;
-  gap: 20px;
+  gap: var(--space-2);
   margin: 0;
-  padding: 24px;
+  padding: var(--card-padding);
   background: var(--surface-strong-bg);
 }
 
@@ -89,16 +93,20 @@
   font-size: 12px;
   line-height: 1.6;
   overflow-wrap: anywhere;
+  word-break: keep-all;
 }
 
 .thumbnail {
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  border: 1px solid var(--border);
   border-radius: 4px;
   object-fit: scale-down;
-  background: var(--surface-bg);
+}
+
+:global([data-theme='dark']) .wordmark {
+  padding-inline: var(--space-3);
+  background: var(--text-main);
 }
 
 .cardBody {
@@ -106,27 +114,19 @@
   min-width: 0;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
-  padding: 24px;
+  gap: var(--space-3);
+  padding: var(--card-padding) var(--card-padding) var(--space-3);
 }
 
 .cardHeading {
   min-width: 0;
 }
 
-.compactCard {
-  display: flex;
-  flex-direction: column;
-}
-
 .compactCard .cardBody {
-  flex: 1;
-  gap: 14px;
+  gap: 10px;
 }
 
 .compactVisual {
-  gap: 10px;
-  padding: 20px;
   border-bottom: 1px solid var(--border);
   background: var(--surface-muted-bg);
 }
@@ -141,7 +141,6 @@
   font-size: 14px;
 }
 
-.compactCard .actions,
 .apiItem .actions {
   margin-top: auto;
   padding-top: 6px;
@@ -208,13 +207,20 @@
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.025em;
+  word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
 .summary {
-  max-width: 44ch;
+  max-width: 48ch;
+}
+
+.summary,
+.highlights,
+.detailSection {
   word-break: keep-all;
   overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 
 .highlights {
@@ -250,9 +256,25 @@
 .actions {
   display: flex;
   flex-wrap: wrap;
+  align-content: flex-start;
   align-items: center;
-  gap: 8px 18px;
-  margin-top: 4px;
+  gap: 0 var(--space-4);
+}
+
+.card > .actions {
+  padding: 0 var(--card-padding) var(--card-padding);
+}
+
+.repositoryLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  max-width: 100%;
+}
+
+.repositoryLinks .projectLink {
+  gap: 6px;
+  white-space: nowrap;
 }
 
 .detailButton,
@@ -452,10 +474,29 @@
   padding-inline: 10px;
 }
 
+@media (max-width: 559px) {
+  .resultCount {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .filters {
+    width: 100%;
+  }
+
+  .filterButton {
+    flex: 1 0 auto;
+    padding-inline: var(--space-2);
+  }
+}
+
 @media (max-width: 459px) {
   .filters {
     display: grid;
-    width: 100%;
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
@@ -471,6 +512,12 @@
 }
 
 @media (max-width: 767px) {
+  .collection,
+  .grid,
+  .compactGrid {
+    gap: var(--space-4);
+  }
+
   .apiCollection {
     padding: var(--space-4);
   }
@@ -489,17 +536,36 @@
 }
 
 @media (min-width: 768px) {
-  .featuredCard:not(.textCard) {
-    grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+  .card {
+    --card-padding: var(--space-5);
   }
 
-  .featuredCard .visual,
-  .featuredCard .cardBody {
-    padding: 28px;
+  .featuredCard:not(.textCard) {
+    grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+    grid-template-rows: 1fr auto;
+  }
+
+  .featuredCard .visual {
+    grid-row: span 2;
   }
 
   .compactGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .compactCard {
+    /* 같은 행에서 배너, 본문, 링크 영역의 시작선을 맞춘다. */
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .compactCard .chipList {
+    margin-top: auto;
+  }
+
+  .compactCard.textCard .cardBody {
+    grid-row: span 2;
   }
 
   .apiCollection {

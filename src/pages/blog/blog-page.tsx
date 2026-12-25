@@ -18,6 +18,7 @@ import {
   type BlogCategory,
 } from '../../common/data/blog';
 import { profile } from '../../common/data/portfolio';
+import avatar from '../../assets/styles/components/profile-avatar.module.css';
 import styles from '../../assets/styles/pages/blog-page.module.css';
 
 const pageSize = 10;
@@ -103,6 +104,7 @@ function Pagination({
   changePage: (next: number) => void;
 }) {
   const start = Math.max(1, Math.min(page - 2, pages - 4));
+  const mobileStart = Math.max(1, Math.min(page - 1, pages - 2));
   return (
     <nav aria-label="글 목록 페이지" className={styles.pagination}>
       <button
@@ -116,6 +118,11 @@ function Pagination({
       {Array.from({ length: Math.min(5, pages) }, (_, index) => (
         <button
           key={start + index}
+          className={
+            start + index < mobileStart || start + index > mobileStart + 2
+              ? styles.extraPage
+              : undefined
+          }
           type="button"
           aria-current={page === start + index ? 'page' : undefined}
           onClick={() => changePage(start + index)}
@@ -175,8 +182,11 @@ export const BlogPage = () => {
 
   function changePage(next: number) {
     setPage(next);
-    heading.current?.focus({ preventScroll: true });
-    heading.current?.scrollIntoView({ block: 'start' });
+    const target = categoryToggle.current?.getClientRects().length
+      ? categoryToggle.current
+      : heading.current;
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: 'start' });
   }
 
   function retry() {
@@ -196,7 +206,7 @@ export const BlogPage = () => {
         <aside aria-label="글쓴이와 카테고리">
           <div className={styles.profile}>
             <div className={styles.identity}>
-              <span className={styles.avatar} aria-hidden="true" />
+              <span className={avatar.image} aria-hidden="true" />
               <strong>{profile.name}</strong>
             </div>
             <p className={styles.bio}>{profile.bio}</p>
@@ -218,11 +228,13 @@ export const BlogPage = () => {
             ref={categoryToggle}
             type="button"
             className={styles.categoryToggle}
+            aria-label={`카테고리 · ${category}`}
             aria-expanded={expanded}
             aria-controls="blog-categories"
             onClick={() => setExpanded(!expanded)}
           >
-            <span>카테고리 · {category}</span>
+            <span>{category}</span>
+            {feed && <span className={styles.count}>{results.length}</span>}
             <FontAwesomeIcon icon={faChevronDown} />
           </button>
           <div

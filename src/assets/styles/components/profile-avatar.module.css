@@ -1,0 +1,8 @@
+.image {
+  flex: none;
+  width: var(--avatar-size, 42px);
+  aspect-ratio: 1;
+  background: var(--blog-selected) url('../../blog-topics.webp') 50% 99.8% /
+    454% auto no-repeat;
+  border-radius: 50%;
+}
